@@ -1,0 +1,16 @@
+{
+  "base": {
+    "choice": "pilot",
+    "noul": "focus",
+    "score": "focus",
+    "ranking": "pilot"
+  },
+  "first": {
+    "style": "letters",
+    "offset": [
+      -8.252971945892353,
+      -1.2273490348364708,
+      -9.789536427150745
+    ]
+  }
+}

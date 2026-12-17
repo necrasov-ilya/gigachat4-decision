@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="408" viewBox="0 0 1100 408" role="img" aria-labelledby="title desc">
+  <title id="title">GigaChat 4 Decision</title>
+  <desc id="desc">A customer asks in Russian for a refund after a double charge. The model selects billing with 99.984% probability among the three routes, versus 0.016% for delivery and less than 0.001% for login.</desc>
+  <rect width="1100" height="408" fill="#121b1c"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif" fill="#f2f6ef">
+    <text x="43" y="96" font-size="70" font-weight="700" letter-spacing="-2.3">GigaChat 4 <tspan fill="#87f6bc">Decision</tspan></text>
+    <g fill="none" stroke="#87f6bc" stroke-width="4">
+      <path d="M917 66h9c11 0 11 11 22 11h10M917 77h41M917 88h9c11 0 11-11 22-11"/>
+    </g>
+    <text x="1054" y="86" text-anchor="end" font-size="26" font-weight="700" letter-spacing="1">NKSV</text>
+    <path d="M46 135H1054" stroke="#415150" stroke-width="1.5"/>
+    <g font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="18" letter-spacing="1.5" fill="#a9bcb7">
+      <text x="46" y="184">CUSTOMER REQUEST</text>
+      <text x="752" y="184">ROUTE</text>
+      <text x="1054" y="184" text-anchor="end">PROBABILITY</text>
+    </g>
+    <text x="46" y="249" font-size="28" letter-spacing="-.35" xml:lang="ru"><tspan>Заказ получил, но деньги</tspan><tspan x="46" dy="41">за него списали дважды.</tspan><tspan x="46" dy="41" fill="#87f6bc">Верните второе списание.</tspan></text>
+    <g fill="none" stroke-linecap="round" transform="translate(43.44 0) scale(.94 1)">
+      <g stroke="#66847f" stroke-width="1.8">
+        <path d="M438 222h22C532 222 522 281 574 281S625 225 692 225H722"/>
+        <path d="M460 232C526 232 527 281 574 281S632 227 692 227H722"/>
+        <path d="M427 242h33C513 242 533 281 574 281S640 229 692 229H722"/>
+        <path d="M446 252h14C510 252 539 281 574 281S648 231 692 231H722"/>
+        <path d="M460 262C506 262 546 281 574 281S656 233 692 233H722"/>
+        <path d="M460 300C506 300 546 281 574 281S656 329 692 329H722"/>
+        <path d="M438 310h22C510 310 539 281 574 281S648 331 692 331H722"/>
+        <path d="M452 320h8C513 320 533 281 574 281S640 333 692 333H722"/>
+        <path d="M427 330h33C526 330 527 281 574 281S632 335 692 335H722"/>
+        <path d="M444 340h16C532 340 522 281 574 281S625 337 692 337H722"/>
+      </g>
+      <g stroke="#87f6bc">
+        <path d="M430 271h30C522 271 536 281 574 281S647 276 691 276h13M446 291h14C522 291 536 281 574 281S647 286 691 286h13" stroke-width="2"/>
+        <path d="M456 281H724m-11-11 11 11-11 11" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g font-family="SFMono-Regular, Menlo, Consolas, Liberation Mono, monospace" font-size="26" fill="#c2ceca">
+      <text x="752" y="238">delivery</text>
+      <text x="752" y="290" fill="#87f6bc" font-weight="700">billing</text>
+      <text x="752" y="342">login</text>
+      <g text-anchor="end">
+        <text x="1054" y="238">0.016%</text>
+        <text x="1054" y="290" fill="#87f6bc" font-weight="700">99.984%</text>
+        <text x="1054" y="342">&lt;0.001%</text>
+      </g>
+    </g>
+  </g>
+</svg>
