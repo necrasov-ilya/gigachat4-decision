@@ -1,0 +1,21 @@
+{
+  "state": "I received my order, but I was charged twice. Please refund the second charge.",
+  "questions": {
+    "route": {
+      "type": "choice",
+      "instructions": "Which department should handle this request?",
+      "criteria": {"delivery": "Delivery", "billing": "Payments and refunds", "login": "Account access"}
+    },
+    "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},
+    "payments": {
+      "type": "score",
+      "instructions": "How many charges does the customer describe?",
+      "criteria": ["None", "One", "Two", "Three or more"]
+    },
+    "reference": {
+      "type": "ranking",
+      "instructions": "Which help article best addresses the customer's problem?",
+      "criteria": {"a": "Order delivery terms", "b": "How to get a refund for a duplicate charge", "c": "How to get a receipt"}
+    }
+  }
+}

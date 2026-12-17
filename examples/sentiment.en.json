@@ -1,0 +1,17 @@
+{
+  "state": {
+    "text": "The jury praised Northwind and awarded the company the grand prize.",
+    "entity": "Northwind"
+  },
+  "questions": {
+    "stance": {
+      "type": "choice",
+      "instructions": "How does the article portray the specified entity?",
+      "criteria": {
+        "positive": "Approval, support or success",
+        "negative": "Criticism, condemnation or action against the entity",
+        "neutral": "The entity is merely mentioned"
+      }
+    }
+  }
+}

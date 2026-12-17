@@ -14,9 +14,9 @@ GigaChat 4 scores the options you supply and returns the results as JSON. The en
 
 ## One request, four decisions
 
-![A customer asks for a duplicate charge to be refunded. The model picks billing (99.984%), detects a refund request (99.32%), counts two charges and ranks help articles b, a, c.](assets/decision.png)
+![A customer asks for a refund after being charged twice. The model picks billing, detects a refund request (99.22%), counts two charges and ranks help articles b, a, c.](assets/decision.png)
 
-[Example request](examples/refund.json) · [HTTP and Python API](docs/api.md) · [Entity sentiment](examples/sentiment.json)
+[Example request](examples/refund.en.json) · [HTTP and Python API](docs/api.md) · [Entity sentiment](examples/sentiment.en.json)
 
 ## Quick start
 
@@ -34,7 +34,7 @@ From another terminal in the same directory:
 
 ```sh
 curl -sS http://127.0.0.1:8791/v1/systemone \
-  -H 'Content-Type: application/json' --data-binary @examples/refund.json
+  -H 'Content-Type: application/json' --data-binary @examples/refund.en.json
 ```
 
 ## Results
