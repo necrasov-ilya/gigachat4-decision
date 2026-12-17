@@ -1,6 +1,8 @@
 # Reproduce the measurements
 
-After [runner setup](../README.md), run from the repository root:
+[Quick start](../README.md) · English · [Русский](README.ru.md)
+
+Run from the repository root:
 
 ```sh
 make bench                       # single, the primary profile

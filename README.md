@@ -1,12 +1,26 @@
-![GigaChat 4 Decision routes a double-charge refund request to billing (99.984%) over delivery and login.](assets/decision.svg)
+# gigachat4-decision
 
-**GigaChat 4 Decision** scores the options you supply and returns the results as JSON. It runs locally on the existing [NKSV Mixed20 weights](https://huggingface.co/necrasov-ilya/GigaChat4-37B-A4B-NKSV-GGUF) without fine-tuning or text generation.
+GigaChat 4 scores the options you supply and returns the results as JSON. The engine runs locally on Mixed20 weights without fine-tuning or text generation.
 
-[HTTP example](examples/refund.json) · [Entity sentiment](examples/sentiment.json) · [Benchmarks](#results) · [Model license](https://huggingface.co/necrasov-ilya/GigaChat4-37B-A4B-NKSV-GGUF/blob/main/LICENSE.txt)
+<p align="center">
+  <a href="https://huggingface.co/necrasov-ilya/GigaChat4-37B-A4B-NKSV-GGUF"><img src="assets/gguf.png" width="99" height="20" alt="GGUF: Mixed20"></a>&nbsp;
+  <img src="assets/python.png" width="92" height="20" alt="Python ≥ 3.10">&nbsp;
+  <img src="assets/cpp.png" width="62" height="20" alt="C++20">
+</p>
 
-## Run locally
+<p align="center">
+  English · <a href="docs/README.ru.md">Русский</a>
+</p>
 
-Linux with a CUDA toolkit, C++20 compiler, CMake ≥ 3.24, Make and [uv](https://docs.astral.sh/uv/). Tested on an RTX 3090 (24 GB).
+## One request, four decisions
+
+![A customer asks for a duplicate charge to be refunded. The model picks billing (99.984%), detects a refund request (99.32%), counts two charges and ranks help articles b, a, c.](assets/decision.png)
+
+[Example request](examples/refund.json) · [HTTP and Python API](docs/api.md) · [Entity sentiment](examples/sentiment.json)
+
+## Quick start
+
+Linux, CUDA toolkit, a C++20 compiler, CMake ≥ 3.24, Make and [uv](https://docs.astral.sh/uv/). Tested on an RTX 3090 (24 GB).
 
 ```sh
 git clone https://github.com/necrasov-ilya/gigachat4-decision.git
@@ -14,48 +28,23 @@ cd gigachat4-decision
 make serve
 ```
 
-The first run builds a [pinned llama.cpp fork](https://github.com/ajpqs/test_llama.cpp/tree/0541e50e2fd463b376a3332fd891243aa5ce9c6a) and downloads Mixed20 (19.96 GiB) and its tokenizer. The weights are licensed for **noncommercial use by individuals**. Already have the file? Use `make serve ARGS="--model '$GGUF'"` with `GGUF` set to its path.
+The first run builds the engine and downloads the tokenizer and [Mixed20](https://huggingface.co/necrasov-ilya/GigaChat4-37B-A4B-NKSV-GGUF) (19.96 GiB). The [model license](https://huggingface.co/necrasov-ilya/GigaChat4-37B-A4B-NKSV-GGUF/blob/main/LICENSE.txt) limits use to noncommercial purposes by individuals.
 
-In another terminal, from the same directory:
+From another terminal in the same directory:
 
 ```sh
 curl -sS http://127.0.0.1:8791/v1/systemone \
   -H 'Content-Type: application/json' --data-binary @examples/refund.json
 ```
 
-| Question | Supply | Read from `answers[name]` |
-| :--- | :--- | :--- |
-| `choice` | Named options | `choice` — winning key |
-| `noul` | Yes/no question | `noul` — probability of yes |
-| `score` | Ordered descriptions | `level` — most likely index, `score` — mean index, both zero-based |
-| `ranking` | Named items | `ranking` — keys from best to worst |
-
-<details>
-<summary>Python client · standard library</summary>
-
-```python
-import json
-from pathlib import Path
-from urllib.request import Request, urlopen
-
-request = Request('http://127.0.0.1:8791/v1/systemone',
-                  data=Path('examples/refund.json').read_bytes(),
-                  headers={'Content-Type': 'application/json'})
-with urlopen(request) as response:
-    answers = json.load(response)['answers']
-print(answers['route']['choice'])  # billing
-```
-
-</details>
-
-The local endpoint accepts 1–64 text questions per request, 2–26 options and up to 4,096 tokens per rendered prompt. `probabilities` sum to one **among the options**. `option_mass` measures their original share of the full vocabulary. Estimating the probability of a correct answer requires separate calibration.
-
 ## Results
 
-![Repeated Razvilka short evaluation: original 80.00%, previous single pass 83.67%, targeted single pass 85.99%, adaptive 86.26% with 24 rechecks.](assets/results.svg)
+![Razvilka short, 735 items: original 80.00%, base 83.67%, single 85.99%, adaptive 86.26%.](assets/results.png)
 
-**`single` is the default.** On the 150 development questions, `single` got 97 right and `adaptive` got 95. `make serve ARGS='--profile adaptive'` adds a second pass for [entity sentiment](examples/sentiment.json) when the first choice is neutral or confidence falls below 70%.
+**`single` is the default.** We chose it on 150 examples from the RuSentNE training set. `single` got 97 right and `adaptive` got 95.
 
-![RuSentNE, 60 examples per class: previous 85/180, single and adaptive 120/180. Correct neutral decisions fell from 56 to 41 and 37.](assets/sentiment.svg)
+We revised the entity sentiment prompt after reviewing errors on Razvilka, then reran the same 735 questions. `single` got 632 right in one pass. `adaptive` rechecked 24 answers and scored 634 out of 735.
 
-We revised the entity sentiment prompt after reviewing errors on Razvilka, then reran the same 735 questions. We tested entity sentiment separately on RuSentNE. [Reproduce both evaluations](bench/README.md) · [Raw counts](bench/results.json)
+![RuSentNE: base scored 85/180, single and adaptive scored 120/180. Correct neutral decisions fell from 56 to 41 and 37 out of 60.](assets/sentiment.png)
+
+The separate RuSentNE evaluation used 60 examples per class. Both profiles improved recall for positive and negative sentiment. Neutral recall fell for both. [Reproduce the measurements](bench/README.md) · [Raw counts](bench/results.json)
