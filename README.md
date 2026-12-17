@@ -14,7 +14,7 @@ GigaChat 4 scores the options you supply and returns the results as JSON. The en
 
 ## One request, four decisions
 
-![A customer asks for a refund after being charged twice. The model picks billing, detects a refund request (99.22%), counts two charges and ranks help articles b, a, c.](assets/decision.png)
+![A customer asks for a refund after being charged twice. The model picks billing, detects a refund request (99.22%), counts two charges and ranks help articles b, a, c.](assets/decision.en.png)
 
 [Example request](examples/refund.en.json) · [HTTP and Python API](docs/api.md) · [Entity sentiment](examples/sentiment.en.json)
 
